@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PromptPad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <img src="Full Logo.png" alt="PromptPad Brand" class="brand-full-logo">
+      </div>
+      
+      <button id="toggleViewBtn" class="btn-add-toggle">
+        <span id="toggleIconContainer" class="icon-flex">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 1V13M1 7H13" stroke="#EEEDFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span id="toggleBtnText">Add</span>
+      </button>
+    </header>
+
+    <main id="dashboardView" class="view-panel">
+      <div id="emptyState" class="empty-state-wrapper">
+        <div class="empty-icon">📝</div>
+        <p class="empty-text">No prompts saved yet.</p>
+        <p class="empty-subtext">Click the Add button above to create one!</p>
+      </div>
+      
+      <div id="promptFeed" class="scrollable-feed hidden">
+      </div>
+    </main>
+
+    <main id="addPromptView" class="view-panel hidden">
+      <div class="form-scroll-wrapper">
+        
+        <div class="form-card-group">
+          <label class="field-label">Title</label>
+          <input type="text" id="promptTitleInput" class="clean-input" placeholder="User persona generator" autocomplete="off">
+        </div>
+        
+        <div class="form-card-group">
+          <label class="field-label">Prompt Text</label>
+          <textarea id="promptContentInput" class="clean-textarea" placeholder="Create a detailed user persona for a digital product..."></textarea>
+        </div>
+
+        <div class="form-actions-row">
+          <button id="savePromptBtn" class="btn-action-save">
+            <span id="saveIconContainer" class="icon-flex">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+            <span id="saveBtnText">Save</span>
+          </button>
+
+          <button id="discardPromptBtn" class="btn-action-discard">
+            <span>Discard</span>
+            <span class="icon-flex">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

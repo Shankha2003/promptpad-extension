@@ -1,0 +1,323 @@
+/* ==========================================================================
+   1. GLOBAL RESET & APPLE-STYLE CONTAINER
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base HTML body - uses media queries to blend popup edges into Chrome */
+body {
+  width: 440px;  
+  height: 600px; 
+  background-color: #ffffff; 
+  padding: 10px; 
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #2f2f2f; 
+  }
+}
+
+/* Premium Apple-style main wrapper card */
+.app-container {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 24px; 
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); 
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.view-panel {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. APP HEADER & TOGGLE MECHANISM (+ / ×)
+   ========================================================================== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+/* Renders horizontal Full Logo image asset cleanly */
+.brand-full-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.btn-add-toggle {
+  padding: 6px 16px;
+  background: #5447FF;
+  border: none;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+.btn-add-toggle:active {
+  transform: scale(0.97);
+}
+
+.btn-add-toggle.active-state {
+  background: #8A8A8A;
+}
+
+.btn-add-toggle span {
+  color: #EEEDFF;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-add-toggle svg {
+  transition: transform 0.25s ease;
+}
+
+.icon-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   3. MAIN DASHBOARD FEED & CARDS
+   ========================================================================== */
+.scrollable-feed {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.prompt-card {
+  border-radius: 14px;
+  border: 1px solid #E5E5E5;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+}
+
+.card-title {
+  color: #5447FF;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.card-body {
+  color: #636366;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  font-family: 'DM Sans', sans-serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions-cluster {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-copy, .btn-delete {
+  padding: 4px 12px;
+  border-radius: 40px;
+  border: 1px solid #8E8E93;
+  background: transparent;
+  cursor: pointer;
+  color: #8E8E93;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s ease;
+}
+
+.btn-copy:hover {
+  background: #EEEEFF;
+  color: #5447FF;
+  border-color: #5447FF;
+}
+
+.btn-delete {
+  border-color: #FF7575;
+  color: #FF7575;
+}
+
+.btn-delete:hover {
+  background: #FFF0F0;
+}
+
+.card-timestamp {
+  color: #aeaeB2;
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.empty-state-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.empty-icon {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+
+.empty-text {
+  color: #1C1C1E;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.empty-subtext {
+  color: #8E8E93;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   4. FORM LAYOUT & INPUT FIELDS
+   ========================================================================== */
+.form-scroll-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-card-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  color: #636366;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.clean-input, .clean-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px; 
+  border: 1px solid #D1D1D6;
+  background: #ffffff;
+  color: #1C1C1E;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.clean-input:focus, .clean-textarea:focus {
+  border-color: #5447FF;
+}
+
+.clean-textarea {
+  height: 180px;
+  resize: none;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   5. ACTION BUTTON STATES (SAVE / DISCARD / SAVED)
+   ========================================================================== */
+.form-actions-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn-action-save, .btn-action-discard {
+  flex: 1;
+  height: 42px;
+  border: none;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-action-save:active, .btn-action-discard:active {
+  transform: scale(0.98);
+}
+
+.btn-action-save {
+  background: #5447FF;
+  color: #ffffff;
+}
+
+.btn-action-save:hover {
+  background: #4032FF;
+}
+
+/* Transitions background values smoothly to your checked variant upon dynamic push */
+.btn-action-save.saved-state {
+  background: #00B365 !important;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.btn-action-discard {
+  background: #FF7575;
+  color: #ffffff;
+}
+
+.btn-action-discard:hover {
+  background: #FF5C5C;
+}

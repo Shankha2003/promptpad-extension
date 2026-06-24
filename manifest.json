@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "PromptPad",
+  "version": "1.0",
+  "description": "Your beautiful local prompt workspace.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "Icon.png"
+  },
+  "icons": {
+    "16": "Icon.png",
+    "48": "Icon.png",
+    "128": "Icon.png"
+  }
+}
